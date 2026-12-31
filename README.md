@@ -4,17 +4,16 @@ Roadster propose des balades automobiles en boucle dans les Yvelines et les dép
 
 ## Installer sur Home Assistant OS
 
-Le dépôt est privé. Le parcours d’installation local évite d’inscrire un jeton GitHub dans Home Assistant.
+[![Ajouter le dépôt Roadster à Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FNyzeix%2FRoadster)
 
-1. Télécharge les sources du dépôt depuis ton compte GitHub ou récupère l’archive locale préparée pour ton installation.
-2. Décompresse l’archive et copie le dossier **roadster** dans le répertoire des applications locales de Home Assistant OS. La documentation actuelle nomme ce répertoire `local_apps`, accessible par Samba ou Terminal & SSH. Vérifie le partage proposé sur ton installation. Le fichier `config.yaml` doit être directement dans `local_apps/roadster/`.
-3. Ouvre **Paramètres → Applications → Boutique d’applications → ⋮ → Rechercher des mises à jour**. Actualise la page puis ouvre **Roadster** dans les applications locales.
-4. Installe l’application, démarre-la puis active **Afficher dans la barre latérale**. La première installation construit l’image et requiert Internet.
-5. Ouvre Roadster et choisis la commune de départ. Le calcul peut prendre plusieurs dizaines de secondes. Une archive personnalisée peut déjà contenir une sélection initiale.
+1. Clique sur le bouton ci-dessus et confirme l’ajout du dépôt. Pour le faire manuellement, ouvre **Paramètres → Applications → Installer une application → ⋮ → Dépôts**, colle `https://github.com/Nyzeix/Roadster` puis clique sur **Ajouter**.
+2. Cherche **Roadster**, ouvre sa fiche et clique sur **Installer**. Home Assistant choisit l’image adaptée au système, ARM64 ou AMD64. Aucun jeton GitHub n’est nécessaire.
+3. Clique sur **Démarrer**, active **Afficher dans la barre latérale** si tu le souhaites, puis ouvre l’interface web.
+4. Dans **Mon départ**, sélectionne ta commune dans la liste et clique sur **Trouver mes boucles**. Le premier calcul peut prendre plusieurs dizaines de secondes.
 
-Après installation, vérifie les journaux de Roadster, le chargement des cartes et la météo. Ajoute une boucle aux favoris, redémarre l’application et vérifie que la trace GPX est toujours disponible dans **Mon carnet**.
+Si tu as déjà installé Roadster depuis une archive locale, conserve cette installation et sauvegarde-la avant de passer au dépôt. Les deux installations ont des espaces de données distincts. Les favoris et l’historique ne sont pas transférés automatiquement.
 
-[Guide officiel des applications locales](https://contributors.home-assistant.io/apps/first-app/) · [Fonctionnement d’Ingress](https://contributors.home-assistant.io/apps/guides/ingress/)
+[Ajouter un dépôt à Home Assistant](https://contributors.home-assistant.io/apps/guides/repository/) · [Fonctionnement d’Ingress](https://contributors.home-assistant.io/apps/guides/ingress/)
 
 ## Utilisation
 
@@ -38,7 +37,7 @@ docker build -t roadster:local roadster
 
 ## Maintenance
 
-Les collections partagent une seule sauvegarde locale dans `/data/roadster.json.gz`. Le serveur écrit un fichier temporaire avant le remplacement. Conserve une sauvegarde Home Assistant incluant Roadster avant toute mise à jour. Pour une nouvelle version, garde le même dossier et le même slug, augmente la version du manifeste puis relance la recherche de mises à jour. Une désinstallation risque d’effacer les favoris.
+Les collections partagent une seule sauvegarde locale dans `/data/roadster.json.gz`. Le serveur écrit un fichier temporaire avant le remplacement. Conserve une sauvegarde Home Assistant incluant Roadster avant toute mise à jour. Une désinstallation risque d’effacer les favoris.
 
 - `routes.py` propose des lieux, mesure les segments IGN et compare les tracés.
 - `weather.py` calcule les créneaux de jour en heure de Paris.
@@ -46,3 +45,9 @@ Les collections partagent une seule sauvegarde locale dans `/data/roadster.json.
 - `app/web/` contient le client, Leaflet et les polices embarquées.
 
 [Sources des données et du visuel](docs/sources.md)
+
+## Publier une version
+
+[GitHub Actions](https://github.com/Nyzeix/Roadster/actions/workflows/publish.yml) exécute les tests Python, vérifie le JavaScript puis construit et démarre les images sur deux machines Linux, ARM64 et AMD64. Les pull requests se limitent à ces contrôles.
+
+Pour publier, augmente la version dans `VERSION` au format `majeure.mineure.correctif` et pousse sur `main`. Laisse `roadster/config.yaml` inchangé. Le workflow publie les deux images testées sous un même tag de version dans [GHCR](https://github.com/Nyzeix/Roadster/pkgs/container/roadster), ainsi que sous `latest`. Il vérifie ensuite le téléchargement anonyme et la révision des deux images avant de mettre à jour le manifeste Home Assistant. Si ce dernier contrôle échoue, vérifie la visibilité du paquet et relance les tâches en échec.

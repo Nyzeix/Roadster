@@ -1,3 +1,6 @@
 **/__pycache__
 **/*.pyc
 **/.DS_Store
+app/default.json
+app/*.gpx
+app/*.json.gz
