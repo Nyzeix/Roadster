@@ -36,6 +36,10 @@ const strings = {
     fr: "Météo",
     en: "Weather",
   },
+  mapUnavailable: {
+    fr: "Fond indisponible",
+    en: "Map unavailable",
+  },
   maps: {
     fr: "Cartes",
     en: "Maps",

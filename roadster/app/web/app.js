@@ -304,11 +304,7 @@ function drawMap(el, r, large = false) {
   const frame = () => fitRoute(map, el, line, large);
   frame();
   map.on("resize", frame);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution:
-      '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-  }).addTo(map);
+  addBasemap(map, tr("mapUnavailable"), tr("retry"));
   L.polyline(line, { color: "white", weight: large ? 8 : 6, interactive: false }).addTo(map);
   L.polyline(line, { color: "#e53725", weight: large ? 4.7 : 3.5, interactive: false }).addTo(map);
   r.visits.forEach((v, i) => {

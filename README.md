@@ -29,6 +29,7 @@ To test an English installation, put `{"language":"en"}` in `.local/options.json
 python3 -m unittest discover -s tests -v
 node --check roadster/app/web/app.js
 node tests/translations.cjs
+node tests/basemap.cjs
 docker build -t roadster:local roadster
 ```
 

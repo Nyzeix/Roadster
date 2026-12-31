@@ -234,7 +234,9 @@ class Handler(BaseHTTPRequestHandler):
         )
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'",
+            "default-src 'self'; connect-src 'self' https://data.geopf.fr/wmts; "
+            "img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
+            "frame-ancestors 'self'; base-uri 'none'; object-src 'none'",
         )
         if kind.startswith("application/gpx"):
             self.send_header("Content-Disposition", 'attachment; filename="roadster.gpx"')

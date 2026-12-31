@@ -1,5 +1,10 @@
 # Changes
 
+## 1.1.1
+
+- Use Plan IGN for route previews and the full map in Home Assistant.
+- Keep routes and stops visible if the map service fails. Select the warning to retry.
+
 ## 1.1.0
 
 - Choose English or French in Home Assistant and switch instantly in Roadster.

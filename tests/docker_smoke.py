@@ -58,6 +58,12 @@ with serve():
 with serve(local=True):
     assert b'<html lang="fr">' in get("/") and b"Roadster" in get("/")
     assert get("/app.js") and get("/style.css") and get("/strings.js")
+    with urlopen("http://127.0.0.1:8099/", timeout=3) as response:
+        assert b'src="basemap.js"' in response.read()
+        csp = response.headers["Content-Security-Policy"]
+        assert "connect-src 'self' https://data.geopf.fr/wmts;" in csp
+        assert "img-src 'self' data: blob:;" in csp
+    assert b"GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2" in get("/basemap.js")
     assert get("/route.webp")[8:12] == b"WEBP"
     state = json.loads(get("/api/state"))
     assert not any(state[key] for key in ("origin", "routes", "archive", "liked", "done"))
