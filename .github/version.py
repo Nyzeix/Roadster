@@ -10,7 +10,7 @@ IMAGE = "ghcr.io/nyzeix/roadster"
 
 def semver(text):
     if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", text):
-        raise SystemExit("Une version majeure.mineure.correctif est requise.")
+        raise SystemExit("Expected a major.minor.patch version.")
     return tuple(map(int, text.split(".")))
 
 
@@ -20,9 +20,9 @@ def main(mode):
     current, = re.findall(r'^version: "([^"]+)"$', source, re.M)
     images = re.findall(r"^image: (.*)$", source, re.M)
     if images and images != [f'"{IMAGE}"']:
-        raise SystemExit("Image Home Assistant inattendue.")
+        raise SystemExit("Unexpected Home Assistant image.")
     if semver(target) < semver(current):
-        raise SystemExit("VERSION est antérieure à la version publiée.")
+        raise SystemExit("VERSION is older than the published release.")
     release = target != current or not images
     if mode == "check":
         print(f"version={target}")
@@ -33,7 +33,7 @@ def main(mode):
             line += f'\nimage: "{IMAGE}"'
         CONFIG.write_text(source.replace(f'version: "{current}"', line, 1), encoding="utf-8")
     else:
-        raise SystemExit("Activation refusée. Vérifier VERSION et config.yaml.")
+        raise SystemExit("Cannot publish this version. Check VERSION and config.yaml.")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,8 @@
-# Sources
+# Sources and licences
 
-- Données des communes et mairies issues de l’[API Découpage administratif](https://geo.api.gouv.fr/decoupage-administratif/communes), extraites le 31 décembre 2026. Le catalogue régional provient d’une sélection de ces communes et de lieux publics du [géocodage IGN](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/) à la même date. Les conseils de pause et durées sont éditoriaux.
-- Tracés et attributs de voirie © IGN, BD TOPO®, [API de calcul d’itinéraire Géoplateforme](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-itineraire/). La version de la ressource accompagne chaque boucle.
-- [Open-Meteo](https://open-meteo.com/en/docs) fournit les prévisions. Agrégation et classement par Roadster. Données sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). L’accès gratuit est prévu ici pour un [usage personnel non commercial](https://open-meteo.com/en/terms).
-- Carte © [contributeurs OpenStreetMap](https://www.openstreetmap.org/copyright). Les [tuiles standard](https://operations.osmfoundation.org/policies/tiles/) sont chargées à la demande dans le navigateur.
-- Leaflet 1.9.4, Manrope et Barlow Condensed sont embarqués avec leurs licences dans le dossier `roadster/app/web/vendor`.
-
-## Photographie d’illustration
-
-Bannière générée avec l’outil intégré ImageGen, encodée en WebP dans `roadster/app/web/route.webp`. Le paysage est imaginaire. Les cartes des boucles représentent les routes calculées. Consigne utilisée en anglais
-
-Use case: photorealistic-natural. A very wide 3:1 full-bleed editorial automotive photograph for the hero of Roadster, a French road trip app. Golden evening, winding narrow well-paved French country road curving into the distance through lush rolling hilly pasture and warm limestone villages, layered hazy forested hills, soft distant low sun. Rear three-quarter tracking view of one metallic soul red modern Mazda MX-5 ND convertible with top down driving away on the right side of the road, very small anonymous driver silhouette, wheels on the road, beautifully crisp detail. The entire car should sit around 72% horizontally and 58% vertically, about 22% of the frame wide, with space all around. Rich dark forest shadows over entire left third reserved for white text overlay later; warm bright honey sky on the right and sunlit trees with motion blur around the edges. Warm film contrast, natural colors, premium travel magazine photography, atmospheric, cinematic. No writing or UI, no visible plate numbers, no watermark, no other vehicles.
+- **Towns and stops** use the French [administrative boundaries API](https://geo.api.gouv.fr/decoupage-administratif/communes) and [IGN geocoding](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/geocodage/), collected on 31 December 2026. Roadster provides the stop suggestions, durations and translations.
+- **Routes and road data** come from [IGN BD TOPO®](https://cartes.gouv.fr/aide/fr/guides-utilisateur/utiliser-les-services-de-la-geoplateforme/calcul-itineraire/). Each route shows the dataset version.
+- **Forecasts** come from [Open-Meteo](https://open-meteo.com/en/docs) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Roadster combines and ranks hourly forecasts. The free API is for [non-commercial use](https://open-meteo.com/en/terms).
+- **Maps** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The browser loads [standard tiles](https://operations.osmfoundation.org/policies/tiles/) on demand.
+- **Bundled assets** include [Leaflet 1.9.4](../roadster/app/web/vendor/LICENSE-leaflet), [Manrope](../roadster/app/web/vendor/LICENSE-manrope) and [Barlow Condensed](../roadster/app/web/vendor/LICENSE-barlow). Each link opens its licence.
+- **Cover image** generated with ImageGen. The landscape is fictional. [Original prompt](https://github.com/Nyzeix/Roadster/blob/0c5ae84/docs/sources.md#L13).

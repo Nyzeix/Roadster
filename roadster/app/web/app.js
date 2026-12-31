@@ -54,27 +54,83 @@ function esc(s) {
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 }
-function dateName(day, short = false) {
-  let d = new Date(day + "T12:00:00");
-  return d
-    .toLocaleDateString(
-      "fr-FR",
-      short ? { weekday: "short", day: "numeric" } : { weekday: "long", day: "numeric", month: "long" },
-    )
-    .replace(".", "")
-    .replace(/^./, (c) => c.toLocaleUpperCase("fr-FR"));
+const configuredLanguage = document.documentElement.lang;
+const preferenceKey = "roadster.language";
+let language = configuredLanguage;
+try {
+  const saved = JSON.parse(localStorage.getItem(preferenceKey));
+  if (saved?.base === configuredLanguage && ["en", "fr"].includes(saved.language)) {
+    language = saved.language;
+  } else {
+    localStorage.removeItem(preferenceKey);
+  }
+} catch {
+  // Private browsing may disable storage. Switching still works in this tab.
 }
-const kmFormat = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function tr(key, values = {}) {
+  return strings[key][language].replace(/\{(\w+)\}/g, (_, field) => values[field]);
+}
+function locale() {
+  return language === "en" ? "en-GB" : "fr-FR";
+}
+function translatePage() {
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-text]").forEach((el) => {
+    el.textContent = tr(el.dataset.text);
+  });
+  document.querySelectorAll("[data-label]").forEach((el) => {
+    el.setAttribute("aria-label", tr(el.dataset.label));
+  });
+  document.querySelectorAll(".language button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.lang === language));
+  });
+  $("#toast").classList.remove("visible");
+}
+async function switchLanguage(next) {
+  if (next === language) return;
+  // Get the translated routes first so the entire view switches together.
+  if (state) {
+    try {
+      state = await api("state", undefined, next);
+    } catch {
+      toast(tr("unavailable"));
+      return;
+    }
+  }
+  language = next;
+  try {
+    if (language === configuredLanguage) localStorage.removeItem(preferenceKey);
+    else localStorage.setItem(preferenceKey, JSON.stringify({ base: configuredLanguage, language }));
+  } catch {
+    // The preference remains in memory.
+  }
+  translatePage();
+  if (state) render();
+  else init();
+}
+function dateName(day, short = false) {
+  const d = new Date(day + "T12:00:00");
+  if (short) {
+    const weekday = d.toLocaleDateString(locale(), { weekday: "short" }).replace(".", "");
+    return (weekday + " " + d.getDate()).replace(/^./, (c) => c.toLocaleUpperCase(locale()));
+  }
+  return d
+    .toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" })
+    .replace(/^./, (c) => c.toLocaleUpperCase(locale()));
+}
 function distanceLabel(km) {
-  return kmFormat.format(km) + "\u00a0km";
+  return km.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "\u00a0km";
 }
 function dur(m) {
-  return m < 60
-    ? m + " min"
-    : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : "");
+  if (m < 60) return m + " min";
+  const hours = Math.floor(m / 60);
+  const minutes = m % 60;
+  if (language === "en") return hours + "h" + (minutes ? " " + minutes + "m" : "");
+  return hours + " h" + (minutes ? " " + String(minutes).padStart(2, "0") : "");
 }
 function at(w, m) {
-  if (!w) return "+" + dur(m);
+  if (!w) return "+" + dur(m).replaceAll(" ", "");
   const [a, b] = w.start.split(":").map(Number),
     t = a * 60 + b + m;
   return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
@@ -89,22 +145,28 @@ let state,
   opened,
   poll,
   popupTimer;
-async function api(path, body) {
-  const res = await fetch(
-    "api/" + path,
-    body
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Roadster": "1" },
-          body: JSON.stringify(body),
-        }
-      : {},
-  );
-  if (!res.ok)
-    throw Error(
-      (await res.json().catch(() => ({}))).error || "Roadster est indisponible. Réessaie dans un instant.",
+async function api(path, body, lang = language) {
+  const current = language;
+  let res, data;
+  try {
+    res = await fetch(
+      "api/" + path + "?lang=" + lang,
+      body
+        ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Roadster": "1" },
+            body: JSON.stringify(body),
+          }
+        : {},
     );
-  return res.json();
+    data = await res.json();
+  } catch {
+    throw Error(tr("unavailable"));
+  }
+  // An older request may finish after a switch. Never repeat a write.
+  if (current !== language) return api(body ? "state" : path);
+  if (!res.ok) throw Error(data.error || tr("unavailable"));
+  return data;
 }
 function toast(msg) {
   $("#toast").textContent = msg;
@@ -114,7 +176,7 @@ function toast(msg) {
 }
 function townButton() {
   $("#location").innerHTML =
-    ic("pin") + esc(state.origin ? towns[state.origin].split(" (")[0] : "Mon départ") + ic("down");
+    ic("pin") + esc(state.origin ? towns[state.origin].split(" (")[0] : tr("location")) + ic("down");
 }
 function findRoute(id) {
   return state.routes.concat(state.archive).find((r) => r.id === id);
@@ -132,26 +194,26 @@ function markButton(r, key) {
     like = key === "liked";
   const label = like
     ? active
-      ? "Retirer des favoris"
-      : "Ajouter aux favoris"
+      ? tr("removeLike")
+      : tr("addLike")
     : active
-      ? "Déjà parcourue"
-      : "Marquer comme parcourue";
+      ? tr("alreadyDone")
+      : tr("markDone");
   return `<button data-act="${key}" data-id="${r.id}" type="button" class="${like ? "fav" : "btn plain"} ${active ? "active" : ""}" aria-label="${label}" title="${label}" aria-pressed="${active}">${ic(like ? "heart" : "check")}${like ? "" : label}</button>`;
 }
 function meteo(w) {
-  return `<span>${sky(w.code, 24)}${w.temp} °C</span><span>${ic("water")}${w.rain} %</span><span>${ic("wind")}${w.wind} km/h</span>`;
+  return `<span title="${tr("temperature")}">${sky(w.code, 24)}${w.temp} °C</span><span title="${tr("rain")}">${ic("water")}${w.rain}${language === "fr" ? " " : ""}%</span><span title="${tr("wind")}">${ic("wind")}${w.wind} km/h</span>`;
 }
 function hero() {
   const slot = topSlot(day),
     best = topSlot();
   const sub = slot
     ? slot.w.score < 45
-      ? "Conditions défavorables"
+      ? tr("poor")
       : slot.d === best.d
-        ? "Meilleur créneau de la semaine"
-        : "Créneau du jour"
-    : "Préparer une balade";
+        ? tr("best")
+        : tr("todaySlot")
+    : tr("plan");
   let featured = slot?.r || state.routes[0],
     w = slot?.w;
   return `<section class="hero"><div class="eyebrow"><i></i>${sub}</div>
@@ -160,36 +222,36 @@ function hero() {
    ${
      w
        ? `<div class="conditions"><b>${w.start} – ${w.end}</b><div class="weather-values">${meteo(w)}</div></div>`
-       : `<p>${state.fetched ? "Plus de créneau de jour pour la durée de ces boucles." : "Prévisions en attente pour cette sélection."}</p>`
+       : `<p>${state.fetched ? tr("noDaylight") : tr("pending")}</p>`
    }
-   <button class="btn red" data-act="detail" data-id="${featured.id}" aria-describedby="featured-route">Voir la balade ${ic("arrow")}</button>
+   <button class="btn red" data-act="detail" data-id="${featured.id}" aria-describedby="featured-route">${tr("view")} ${ic("arrow")}</button>
    </section>
    <div class="week">${state.days
      .map((d, i) => {
        let v = topSlot(d)?.w,
          picked = day === d;
        return `<button class="day ${picked ? "picked" : ""}" aria-pressed="${picked}" data-act="day" data-value="${d}">
-        <span>${i === 0 ? "Aujourd’hui" : dateName(d, true)}</span>
-        ${v ? `<div>${sky(v.code)}<b>${v.temp}°</b></div><small>${v.start} – ${v.end}</small>` : "<div>—</div><small>Indisponible</small>"}
+        <span>${i === 0 ? tr("today") : dateName(d, true)}</span>
+        ${v ? `<div>${sky(v.code)}<b>${v.temp}°</b></div><small>${v.start} – ${v.end}</small>` : `<div>—</div><small>${tr("none")}</small>`}
      </button>`;
      })
      .join("")}</div>`;
 }
 function cardSlot(w, kind) {
-  if (!w) return `<span>${esc(page === "book" ? kind : "Sans créneau")}</span>`;
+  if (!w) return `<span>${esc(page === "book" ? kind : tr("noSlot"))}</span>`;
   const warning = w.score < 45 ? `<small>${esc(w.label)}</small>` : "";
   return `<div class="slot"><span title="${esc(w.label)}">${sky(w.code, 24)}${w.start} – ${w.end}</span>${warning}</div>`;
 }
 function card(r, index) {
   const w = r.windows?.[day],
-    label = { 65: "Petite boucle", 115: "Demi-journée", 180: "Grande balade" }[r.tier];
+    label = { 65: tr("short"), 115: tr("half"), 180: tr("long") }[r.tier];
   return `<article><div class="mapwrap"><div class="map" id="map${index}"></div>
     <span class="badge">${label}</span>${markButton(r, "liked")}</div>
-    <div class="info"><div class="metrics"><b>${distanceLabel(r.km)}</b><span>${ic("clock")}${dur(r.total)}</span><span>${ic("coffee")}${r.visits.length} pauses</span></div>
+    <div class="info"><div class="metrics"><b>${distanceLabel(r.km)}</b><span>${ic("clock")}${dur(r.total)}</span><span>${ic("coffee")}${tr(r.visits.length === 1 ? "stop" : "stops", { count: r.visits.length })}</span></div>
     <h3><button data-act="detail" data-id="${r.id}">${esc(r.title)}</button></h3>
     <p class="stops">${esc([r.town, ...r.visits.map((p) => p.town), r.town].join(" → "))}</p>
-    <div class="meta"><span>${ic("tree")}${r.rural} % hors zone urbaine</span>${state.done.includes(r.id) ? `<span>${ic("check")}Parcourue</span>` : ""}</div>
-    <div class="action">${cardSlot(w, r.kind)}<button class="circle" aria-label="Détails de ${esc(r.title)}" data-act="detail" data-id="${r.id}">${ic("arrow")}</button></div></div></article>`;
+    <div class="meta"><span>${ic("tree")}${tr("rural", { value: r.rural })}</span>${state.done.includes(r.id) ? `<span>${ic("check")}${tr("completed")}</span>` : ""}</div>
+    <div class="action">${cardSlot(w, r.kind)}<button class="circle" aria-label="${tr("details", { title: esc(r.title) })}" data-act="detail" data-id="${r.id}">${ic("arrow")}</button></div></div></article>`;
 }
 // Keep the full route visible, including the numbered stops. Reserve extra
 // room above the route only when a control would cover part of it.
@@ -223,7 +285,7 @@ function fitRoute(map, el, line, large) {
 
 function drawMap(el, r, large = false) {
   const map = L.map(el, {
-    zoomControl: large,
+    zoomControl: false,
     fadeAnimation: large,
     attributionControl: true,
     dragging: large,
@@ -237,6 +299,7 @@ function drawMap(el, r, large = false) {
     maxZoom: 18,
   });
   map.attributionControl.setPrefix(false);
+  if (large) L.control.zoom({ zoomInTitle: tr("zoomIn"), zoomOutTitle: tr("zoomOut") }).addTo(map);
   const line = r.line.map(([x, y]) => [y, x]);
   const frame = () => fitRoute(map, el, line, large);
   frame();
@@ -253,10 +316,17 @@ function drawMap(el, r, large = false) {
       keyboard: large,
       interactive: large,
       title: v.title,
+      alt: v.title,
       icon: L.divIcon({ html: String(i + 1), className: "numberpin", iconSize: large ? [28, 28] : [20, 20] }),
     }).addTo(map);
     if (large) {
       marker.bindPopup(`<b>${esc(v.title)}</b><br>${esc(v.town)} · ${v.minutes} min`);
+      marker.on("popupopen", ({ popup }) => {
+        popup
+          .getElement()
+          .querySelector(".leaflet-popup-close-button")
+          ?.setAttribute("aria-label", tr("closePopup"));
+      });
       if (v.gap > 60) {
         const point = [v.xy[1], v.xy[0]];
         L.polyline([marker.getLatLng(), point], { dashArray: "3 5", weight: 2, color: "#222" }).addTo(map);
@@ -273,7 +343,7 @@ function drawMap(el, r, large = false) {
     fillColor: "#242422",
     fillOpacity: 1,
   }).addTo(map);
-  if (large) start.bindTooltip("Départ et retour · " + esc(r.town));
+  if (large) start.bindTooltip(tr("roundTrip", { town: esc(r.town) }));
   return map;
 }
 function render() {
@@ -281,27 +351,27 @@ function render() {
   maps = [];
   townButton();
   document
-    .querySelectorAll("nav button")
+    .querySelectorAll("nav button[data-act]")
     .forEach((b) => b.classList.toggle("selected", b.dataset.act === page));
   const book = page === "book";
   const list = book ? state[tab].map(findRoute).filter(Boolean) : state.routes;
   if (!state.days.includes(day)) day = topSlot()?.d || state.days[0];
   const heading = book
-    ? `<div class="section"><h2>Mon carnet</h2><div class="tabs">${["liked", "done"].map((t) => `<button data-act="tab" data-value="${t}" class="${t === tab ? "on" : ""}">${t === "liked" ? "Favoris" : "Parcourues"} · ${state[t].length}</button>`).join("")}</div></div>`
+    ? `<div class="section"><h2>${tr("book")}</h2><div class="tabs">${["liked", "done"].map((t) => `<button data-act="tab" data-value="${t}" class="${t === tab ? "on" : ""}">${tr(t)} · ${state[t].length}</button>`).join("")}</div></div>`
     : list.length
       ? hero() +
-        `<div class="section"><div><h2>Boucles au départ de ${esc(list[0].town)}</h2><p>Durées avec pauses · Parcours renouvelés chaque semaine</p></div><button class="btn plain" data-act="plan" ${state.status ? "disabled" : ""}>${ic("refresh")} Nouvelles boucles</button></div>`
-      : `<section class="hero welcome"><div class="eyebrow"><i></i>Yvelines et alentours</div><h1>Prendre la route</h1><p>Trois idées de balade, des pauses en chemin et les meilleurs créneaux météo de la semaine.</p><button class="btn red" data-act="settings" ${state.status ? "disabled" : ""}>${ic("pin")} Choisir le départ</button></section>`;
+        `<div class="section"><div><h2>${tr("from", { town: esc(list[0].town) })}</h2><p>${tr("durations")}</p></div><button class="btn plain" data-act="plan" ${state.status ? "disabled" : ""}>${ic("refresh")} ${tr("new")}</button></div>`
+      : `<section class="hero welcome"><div class="eyebrow"><i></i>${tr("region")}</div><h1>${tr("welcome")}</h1><p>${tr("intro")}</p><button class="btn red" data-act="settings" ${state.status ? "disabled" : ""}>${ic("pin")} ${tr("choose")}</button></section>`;
   ui.innerHTML =
     heading +
     '<div id="feedback" role="status"></div><div class="cards">' +
     list.map(card).join("") +
     "</div>" +
     (book && !list.length
-      ? `<div class="empty">${ic("book")}<h3>${tab === "liked" ? "Garde tes prochaines escapades" : "Tes souvenirs de route"}</h3><p>${tab === "liked" ? "Utilise le cœur sur une boucle pour la retrouver ici." : "Depuis une fiche, marque la balade comme parcourue."}</p><button class="btn dark" data-act="home">Explorer</button></div>`
+      ? `<div class="empty">${ic("book")}<h3>${tab === "liked" ? tr("emptyLiked") : tr("emptyDone")}</h3><p>${tab === "liked" ? tr("likeHint") : tr("doneHint")}</p><button class="btn dark" data-act="home">${tr("explore")}</button></div>`
       : "") +
     (!book && list.length
-      ? `<p class="note">Pour chaque jour, la météo résume le meilleur créneau parmi les boucles. Risque maximal de pluie et vent maximal aux étapes. ${state.fetched ? "Relevé à " + new Date(state.fetched * 1000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }) + "." : ""}</p>`
+      ? `<p class="note">${tr("weatherHint")} ${state.fetched ? tr("updated", { time: new Date(state.fetched * 1000).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }) }) : ""}</p>`
       : "");
   list.forEach((r, i) => maps.push(drawMap($("#map" + i), r)));
   centerPickedDay();
@@ -322,18 +392,18 @@ function feedback() {
     : "";
 }
 function closeBtn() {
-  return `<button data-act="close" class="circle" aria-label="Fermer">${ic("close")}</button>`;
+  return `<button data-act="close" class="circle" aria-label="${tr("close")}">${ic("close")}</button>`;
 }
 function settings() {
-  prefs.innerHTML = `<form id="choose"><div class="row"><h2>Point de départ</h2>${closeBtn()}</div>
- <p>Choisis une commune des Yvelines ou des environs. La boucle part du secteur de la mairie et y revient.</p>
- <label for="city">Commune</label><input id="city" list="cities" placeholder="Nom de la commune" required autocomplete="off" value="${esc(towns[state.origin] || "")}">
+  prefs.innerHTML = `<form id="choose" novalidate><div class="row"><h2>${tr("startPoint")}</h2>${closeBtn()}</div>
+ <p>${tr("startHint")}</p>
+ <label for="city">${tr("town")}</label><input id="city" list="cities" placeholder="${tr("townName")}" required autocomplete="off" value="${esc(towns[state.origin] || "")}">
  <datalist id="cities">${Object.values(towns)
-   .sort()
+   .sort((a, b) => a.localeCompare(b, locale()))
    .map((v) => `<option value="${esc(v)}"></option>`)
    .join("")}</datalist>
- <small>Les routes sont calculées par l’IGN et les prévisions par Open-Meteo avec les coordonnées des lieux. Le départ est mémorisé dans Roadster. Aucun calendrier nécessaire.</small>
- <button class="btn red" type="submit">Trouver mes boucles ${ic("arrow")}</button></form>`;
+ <small>${tr("privacy")}</small>
+ <button class="btn red" type="submit">${tr("find")} ${ic("arrow")}</button></form>`;
   prefs.showModal();
   const city = $("#city");
   city.focus();
@@ -346,7 +416,7 @@ function settings() {
       [towns[k], towns[k].split(" (")[0]].some((v) => v.toLowerCase() === value),
     );
     if (matches.length !== 1) {
-      city.setCustomValidity("Sélectionne une commune de la liste.");
+      city.setCustomValidity(tr("invalidTown"));
       city.reportValidity();
       return;
     }
@@ -373,20 +443,20 @@ function sheet(r, selected = null) {
   detail.innerHTML = `<div class="detailgrid"><div id="big"></div>
  <div class="sheet"><div class="row"><span class="over">${ic("route")} ${esc(r.town)} · ${distanceLabel(r.km)}</span><div class="tools">${markButton(r, "liked")}${closeBtn()}</div></div>
  <h2>${esc(r.title)}</h2>
- <div class="meta"><span>${ic("clock")}${dur(r.drive)} de route</span><span>${ic("coffee")}${dur(r.total - r.drive)} de pauses</span></div>
- <p class="roads">${r.rural} % hors zone urbaine · Sans autoroute ${r.roads.length ? " · " + esc(r.roads.join(" / ")) : ""}</p>
+ <div class="meta"><span>${ic("clock")}${tr("driving", { time: dur(r.drive) })}</span><span>${ic("coffee")}${tr("breaks", { time: dur(r.total - r.drive) })}</span></div>
+ <p class="roads">${tr("rural", { value: r.rural })} · ${tr("motorways")} ${r.roads.length ? " · " + esc(r.roads.join(" / ")) : ""}</p>
  ${
    w
      ? `<div class="forecast"><strong>${dateName(day)} · ${w.start} – ${w.end}</strong><div class="conditions">${meteo(w)}</div>
- <small>${w.label} · ${w.low} à ${w.high} °C · Rafales ${w.gust} km/h</small>
- ${slots.length > 1 ? `<div class="other">Départ ${slots.map((t) => `<button data-act="slot" data-value="${t.start}" aria-pressed="${t === w}">${t.start}</button>`).join("")}</div>` : ""}</div>`
-     : '<div class="forecast">Aucun créneau météo disponible pour cette sélection.</div>'
+ <small>${esc(w.label)} · ${tr("range", w)} · ${tr("gusts", { speed: w.gust })}</small>
+ ${slots.length > 1 ? `<div class="other">${tr("leaveAt")} ${slots.map((t) => `<button data-act="slot" data-value="${t.start}" aria-pressed="${t === w}">${t.start}</button>`).join("")}</div>` : ""}</div>`
+     : `<div class="forecast">${tr("noWeather")}</div>`
  }
- <div class="exports"><a class="btn red" href="api/route/${r.id}.gpx" download="roadster-${r.tier}.gpx">${ic("download")} Trace GPX</a>
+ <div class="exports"><a class="btn red" href="api/route/${r.id}.gpx?lang=${language}" download="roadster-${r.tier}.gpx">${ic("download")} ${tr("gpx")}</a>
  <a class="btn plain" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Google Maps ${ic("up")}</a></div>
- <small>Le GPX conserve le tracé IGN. Google Maps recalcule la route entre les étapes et peut la modifier.</small>
- <h3>Carnet de route</h3>
- <ol class="timeline"><li><time>${w?.start || "Départ"}</time><b>${esc(r.town)}</b></li>
+ <small>${tr("gpxHint")}</small>
+ <h3>${tr("itinerary")}</h3>
+ <ol class="timeline"><li><time>${w?.start || tr("departure")}</time><b>${esc(r.town)}</b></li>
  ${r.visits
    .map(
      (
@@ -394,12 +464,12 @@ function sheet(r, selected = null) {
        i,
      ) => `<li><time>${at(w, p.at)}</time><em>${i + 1}</em><a href="${esc("https://www.google.com/maps/search/?" + new URLSearchParams({ api: 1, query: loc(p.xy) }))}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ${ic("up")}</a>
  <div class="muted">${esc(p.town)} · ${p.minutes} min · ${esc(p.kind)}</div><p>${esc(p.tip)}</p>
- ${p.gap >= 75 ? `<small>Point d’intérêt à ~${Math.round(p.gap / 10) * 10} m du tracé à vol d’oiseau.</small>` : ""}</li>`,
+ ${p.gap >= 75 ? `<small>${tr("gap", { metres: Math.round(p.gap / 10) * 10 })}</small>` : ""}</li>`,
    )
    .join("")}
- <li><time>${w?.end || dur(r.total)}</time><b>Retour à ${esc(r.town)}</b></li></ol>
- <p class="muted">Les étapes sont des repères routiers. Stationnement, accès et horaires à vérifier sur place.</p>
- ${markButton(r, "done")}<small class="version">IGN BD TOPO® · ${esc(r.version || "")} · Temps hors trafic</small>
+ <li><time>${w?.end || dur(r.total)}</time><b>${tr("return", { town: esc(r.town) })}</b></li></ol>
+ <p class="muted">${tr("access")}</p>
+ ${markButton(r, "done")}<small class="version">IGN BD TOPO® · ${esc(r.version || "")} · ${tr("traffic")}</small>
  </div></div>`;
 }
 async function openRoute(id) {
@@ -433,8 +503,7 @@ async function update(force = true) {
     poll = setTimeout(() => update(false), state.status ? 1300 : 180000);
   } catch (e) {
     if (!state)
-      ui.innerHTML =
-        '<div class="empty">Connexion indisponible. <button class="btn plain" data-act="retry">Réessayer</button></div>';
+      ui.innerHTML = `<div class="empty">${tr("offline")} <button class="btn plain" data-act="retry">${tr("retry")}</button></div>`;
     toast(e.message);
     poll = setTimeout(init, 10000);
   }
@@ -483,13 +552,7 @@ document.addEventListener("click", async (e) => {
       const active = state[act].includes(id);
       if (detail.open) b.outerHTML = markButton(opened, act);
       toast(
-        act === "liked"
-          ? active
-            ? "Ajoutée aux favoris"
-            : "Retirée des favoris"
-          : active
-            ? "Balade enregistrée"
-            : "Balade retirée de l’historique",
+        act === "liked" ? (active ? tr("saved") : tr("removed")) : active ? tr("recorded") : tr("forgotten"),
       );
       if (page === "home" && act === "liked") {
         const btn = ui.querySelector('[data-act="liked"][data-id="' + id + '"]');
@@ -517,8 +580,12 @@ async function init() {
     towns = await api("towns");
     await update();
   } catch (e) {
-    toast("En attente de Roadster…");
+    toast(tr("waiting"));
     poll = setTimeout(init, 5000);
   }
 }
+document.querySelectorAll(".language button").forEach((button) => {
+  button.addEventListener("click", () => switchLanguage(button.lang));
+});
+translatePage();
 init();

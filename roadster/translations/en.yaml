@@ -1,0 +1,4 @@
+configuration:
+  language:
+    name: Default language
+    description: Choose French (fr) or English (en). Restart Roadster to apply this default. Use FR or EN in the app to switch immediately in this browser.

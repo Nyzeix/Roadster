@@ -10,15 +10,17 @@ import time
 from datetime import timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from xml.sax.saxutils import escape
 
 import weather
+from i18n import LANGUAGES, default_language, localize_route, message
 from routes import BASE, TOWNS, generate
 
 LOCAL = os.environ.get("ROADSTER_LOCAL") == "1"
 ROOT = BASE / "web"
 FOLDER = Path(os.environ.get("ROADSTER_DATA", "/data"))
+LANGUAGE = default_language(FOLDER)
 ID = re.compile(r"[0-9a-f]{32}")
 
 
@@ -54,6 +56,7 @@ class Planner:
         self.lock = threading.RLock()
         self.status = ""
         self.error = ""
+        self.compared = 0
         self.last_attempt = 0
         self.last_generation = 0
         self.state = dict(
@@ -121,14 +124,15 @@ class Planner:
             self.last_attempt = stamp
             if build:
                 self.last_generation = stamp
-            self.status = "Recherche des petites routes…" if build else "Actualisation de la météo…"
+            self.status = "search" if build else "refresh"
             self.error = ""
             threading.Thread(target=self.worker, args=(code, build, week), daemon=True).start()
             return True
 
     def progress(self, n):
         with self.lock:
-            self.status = f"Comparaison des boucles · {n}/3"
+            self.status = "compare"
+            self.compared = n
 
     def worker(self, code, build, week):
         try:
@@ -155,25 +159,25 @@ class Planner:
                     )
                     self.save()
                     if len(routes) < 3:
-                        self.error = "Certains formats n’ont pas donné de boucle satisfaisante. Tu peux relancer la recherche."
-                    self.status = "Météo des étapes…"
+                        self.error = "partial"
+                    self.status = "forecast"
             try:
                 data = weather.forecast(s["routes"])
             except (OSError, ValueError, TypeError, KeyError, IndexError) as err:
-                print("Météo :", type(err).__name__, flush=True)
-                self.error = "Prévisions indisponibles. Les parcours restent consultables."
+                print(message("weather_log", LANGUAGE), type(err).__name__, flush=True)
+                self.error = "no_weather"
                 return
             with self.lock:
                 s.update(meteo=data, fetched=int(time.time()))
                 self.save()
         except Exception as err:
-            print("Calcul :", type(err).__name__, flush=True)
-            self.error = "Impossible de renouveler les boucles. La dernière sélection est conservée. Réessaie dans un instant."
+            print(message("routing_log", LANGUAGE), type(err).__name__, flush=True)
+            self.error = "retained" if self.state["routes"] else "failed"
         finally:
             with self.lock:
                 self.status = ""
 
-    def view(self):
+    def view(self, language=LANGUAGE):
         with self.lock:
             s = self.state
             today = weather.now()
@@ -181,19 +185,21 @@ class Planner:
             rows = []
             fresh = time.time() - s["fetched"] < 10800
             for r in s["routes"]:
-                row = summary(r)
-                row["windows"] = weather.windows(r, s["meteo"], today) if fresh else {}
+                row = localize_route(summary(r), language)
+                row["windows"] = (
+                    weather.windows(r, s["meteo"], today, language=language) if fresh else {}
+                )
                 rows.append(row)
             return dict(
                 origin=s["origin"],
                 routes=rows,
                 liked=s["liked"],
                 done=s["done"],
-                archive=[summary(r) for r in s["archive"].values()],
+                archive=[localize_route(summary(r), language) for r in s["archive"].values()],
                 days=[(day + timedelta(days=n)).isoformat() for n in range(7)],
                 fetched=s["fetched"] if fresh else 0,
-                status=self.status,
-                error=self.error,
+                status=message(self.status, language, n=self.compared),
+                error=message(self.error, language),
             )
 
 
@@ -241,36 +247,45 @@ class Handler(BaseHTTPRequestHandler):
     def allowed(self):
         return self.client_address[0] == ("127.0.0.1" if LOCAL else "172.30.32.2")
 
+    def language(self):
+        value = parse_qs(urlparse(self.path).query).get("lang", [LANGUAGE])[0]
+        return value if value in LANGUAGES else LANGUAGE
+
+    def problem(self, status, key):
+        return self.send({"error": message(key, self.language())}, status=status)
+
     def do_GET(self):
         if not self.allowed():
-            return self.send({}, status=403)
+            return self.problem(403, "denied")
         path = urlparse(self.path).path
         if path == "/api/towns":
             return self.send({k: v["name"] + " (" + v["dept"] + ")" for k, v in TOWNS.items()})
         if path == "/api/state":
             if planner.state["origin"]:
                 planner.schedule()
-            return self.send(planner.view())
+            return self.send(planner.view(self.language()))
         if path.startswith("/api/route/"):
             rid = path.split("/")[-1].removesuffix(".gpx")
             with planner.lock:
                 r = planner.all_routes().get(rid)
             if not r:
-                return self.send({}, status=404)
+                return self.problem(404, "missing")
+            r = localize_route(r, self.language())
             if path.endswith(".gpx"):
                 return self.send(as_gpx(r), "application/gpx+xml")
             return self.send(r)
         file = (ROOT / (path.lstrip("/") or "index.html")).resolve()
         if ROOT not in file.parents or not file.is_file():
             return self.send({}, status=404)
-        return self.send(
-            file.read_bytes(), mimetypes.guess_type(file.name)[0] or "application/octet-stream"
-        )
+        content = file.read_bytes()
+        if file == ROOT / "index.html":
+            content = content.replace(b'lang="fr"', f'lang="{LANGUAGE}"'.encode(), 1)
+        return self.send(content, mimetypes.guess_type(file.name)[0] or "application/octet-stream")
 
     def do_POST(self):
         # A non-simple request header prevents cross-origin form submissions.
         if not self.allowed() or self.headers.get("X-Roadster") != "1":
-            return self.send({}, status=403)
+            return self.problem(403, "denied")
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if not 0 < size <= 2048:
@@ -278,25 +293,21 @@ class Handler(BaseHTTPRequestHandler):
             params = json.loads(self.rfile.read(size))
             if not isinstance(params, dict):
                 raise ValueError()
-            if self.path == "/api/plan":
+            path = urlparse(self.path).path
+            if path == "/api/plan":
                 if not planner.schedule(params.get("origin"), force=True):
-                    return self.send(
-                        {
-                            "error": "Calcul en cours ou trop récent. Réessaie dans quelques secondes."
-                        },
-                        status=409,
-                    )
-            elif self.path == "/api/mark" and ID.fullmatch(params["id"]):
+                    return self.problem(409, "busy")
+            elif path == "/api/mark" and ID.fullmatch(params["id"]):
                 planner.mark(params["id"], params["key"])
             else:
                 raise ValueError()
-            return self.send(planner.view())
+            return self.send(planner.view(self.language()))
         except (TypeError, KeyError, ValueError):
-            return self.send({"error": "Requête invalide."}, status=400)
+            return self.problem(400, "invalid")
 
 
 if __name__ == "__main__":
     planner = Planner(FOLDER)
     address = ("127.0.0.1", int(os.getenv("ROADSTER_PORT", "8099"))) if LOCAL else ("0.0.0.0", 8099)
-    print("Roadster prêt", flush=True)
+    print(message("ready", LANGUAGE), flush=True)
     ThreadingHTTPServer(address, Handler).serve_forever()

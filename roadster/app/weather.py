@@ -3,6 +3,7 @@
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from i18n import message
 from routes import TOWNS, fetch
 
 ZONE = ZoneInfo("Europe/Paris")
@@ -59,7 +60,7 @@ def minute(s):
     return h * 60 + m
 
 
-def assess(samples, start, end):
+def assess(samples, start, end, language="fr"):
     temps, rain, winds, codes, mm, gusts = zip(*samples, strict=True)
     wet = max(rain)
     wind = max(winds)
@@ -79,15 +80,15 @@ def assess(samples, start, end):
             - max(0, 8 - min(temps)) * 0.6
         )
     label = (
-        "Déconseillé"
+        "unsafe"
         if hazardous
-        else "Très favorable"
+        else "excellent"
         if score >= 80
-        else "Favorable"
+        else "good"
         if score >= 60
-        else "Mitigé"
+        else "mixed"
         if score >= 45
-        else "Peu favorable"
+        else "poor"
     )
     return dict(
         start=clock(start),
@@ -100,11 +101,11 @@ def assess(samples, start, end):
         gust=round(peak),
         code=code,
         score=round(max(0, score)),
-        label=label,
+        label=message(label, language),
     )
 
 
-def windows(route, data, current=None, pause_factor=1):
+def windows(route, data, current=None, pause_factor=1, language="fr"):
     current = current or now()
     origin = route["origin"]
     timeline = [(0, origin)]
@@ -139,7 +140,7 @@ def windows(route, data, current=None, pause_factor=1):
                 for t, k in sorted(checks)
             ]
             if all(v and None not in v for v in samples):
-                options.append(assess(samples, start, start + total))
+                options.append(assess(samples, start, start + total, language))
         if options:
             ranked = sorted(options, key=lambda w: (-w["score"], abs(minute(w["start"]) - 630)))
             best = dict(ranked[0])

@@ -1,0 +1,220 @@
+{
+  "kinds": {
+    "Patrimoine": "Heritage",
+    "Panorama": "Viewpoint",
+    "Culture": "Culture",
+    "Village": "Village",
+    "Nature": "Nature"
+  },
+  "villageTip": "Take a break in the village and explore the centre on foot.",
+  "stops": {
+    "p0": {
+      "title": "Breteuil Castle",
+      "tip": "Stop for a photo in Choisel. Allow more time to explore the estate."
+    },
+    "p1": {
+      "title": "Hollande Ponds",
+      "tip": "Take a coffee along for a walk by the water. Check seasonal access before you go."
+    },
+    "p2": {
+      "title": "Château de la Madeleine",
+      "tip": "Head uphill for a view over the Chevreuse Valley."
+    },
+    "p3": {
+      "title": "Vaux de Cernay",
+      "tip": "Enjoy the wooded valley. The former abbey is on private land."
+    },
+    "p4": {
+      "title": "Dampierre in the valley",
+      "tip": "Park in the village and walk towards the château."
+    },
+    "p5": {
+      "title": "Rambouillet Castle",
+      "tip": "Stretch your legs on the walk from the town centre to the park."
+    },
+    "p6": {
+      "title": "Thoiry",
+      "tip": "Stop in the village near the Thoiry estate."
+    },
+    "p7": {
+      "title": "Neuville in Gambais",
+      "tip": "Take a short break in the countryside near the private estate."
+    },
+    "p8": {
+      "title": "Anne of Brittany Tower",
+      "tip": "Walk up through the lanes of Montfort to see the tower."
+    },
+    "p9": {
+      "title": "Jean Monnet House",
+      "tip": "Explore Houjarray, once home to Jean Monnet."
+    },
+    "p11": {
+      "title": "Beynes Castle ruins",
+      "tip": "Walk around the outside of the castle and look for the old moats."
+    },
+    "p15": {
+      "title": "Port-Royal des Champs",
+      "tip": "Explore the area around the former abbey. Check opening hours before visiting."
+    },
+    "p18": {
+      "title": "Saint-Jean-de-Beauregard",
+      "tip": "Explore the edge of the estate from the village."
+    },
+    "p19": {
+      "title": "Courson Estate",
+      "tip": "Stop for a photo near the château. Check access to the grounds in advance."
+    },
+    "p20": {
+      "title": "Old Dourdan",
+      "tip": "Walk around the castle and look for a café terrace in the town centre."
+    },
+    "p21": {
+      "title": "Rochefort-en-Yvelines",
+      "tip": "Explore the narrow village streets on foot."
+    },
+    "p22": {
+      "title": "Château du Marais",
+      "tip": "Look for a view of the château from the public roads."
+    },
+    "p23": {
+      "title": "Chamarande Estate",
+      "tip": "Set aside half an hour for a walk in the park."
+    },
+    "p26": {
+      "title": "Maintenon Castle",
+      "tip": "Take a break on the banks of the Eure before driving on."
+    },
+    "p27": {
+      "title": "Anet Castle",
+      "tip": "Look closely at the gateway, then explore Anet on foot."
+    },
+    "p31": {
+      "title": "Central Septeuil",
+      "tip": "Stop for a short walk around Saint-Nicolas Church."
+    },
+    "p34": {
+      "title": "La Roche-Guyon cliffs",
+      "tip": "Walk down to the Seine and look up at the keep above the village."
+    },
+    "p35": {
+      "title": "Villarceaux Estate",
+      "tip": "Walk through the gardens if the estate is open."
+    },
+    "p38": {
+      "title": "Vigny in the Vexin",
+      "tip": "Explore the village streets near the château."
+    },
+    "p40": {
+      "title": "Boury Castle",
+      "tip": "Take a short walk through the village near the château."
+    },
+    "p43": {
+      "title": "Vernon’s old mill",
+      "tip": "Find a good view of the mill from the banks of the Seine."
+    },
+    "p44": {
+      "title": "Gaillon Castle",
+      "tip": "Take a stroll through the town centre below the castle."
+    },
+    "p45": {
+      "title": "Château-Gaillard",
+      "tip": "Look down from the heights over a bend in the Seine."
+    },
+    "p49": {
+      "title": "Houdan Keep",
+      "tip": "Walk to the keep and explore the nearby lanes."
+    },
+    "p51": {
+      "title": "Saint-Sulpice-de-Favières",
+      "tip": "Stretch your legs around the village church."
+    },
+    "p54": {
+      "title": "Royal Chapel of Dreux",
+      "tip": "Take a break on the hill above Dreux."
+    },
+    "p55": {
+      "title": "Maintenon Aqueduct",
+      "tip": "Look for the arches of the aqueduct. Check access to the park first."
+    },
+    "p61": {
+      "title": "Ivry Heights",
+      "tip": "Walk uphill to the castle ruins."
+    },
+    "p63": {
+      "title": "L’Ouÿe Abbey",
+      "tip": "Take a quiet break at the edge of the woods near the abbey."
+    },
+    "p71": {
+      "title": "Giverny gardens",
+      "tip": "Walk through Monet’s village. Allow extra time to visit the gardens in season."
+    },
+    "p73": {
+      "title": "La Ferté-Vidame lake",
+      "tip": "Enjoy the greenery near the ruins of the château."
+    },
+    "p80": {
+      "title": "National Sheep Farm",
+      "tip": "Explore the area around the sheep farm on the Rambouillet estate."
+    },
+    "p81": {
+      "title": "Maurice Ravel’s house",
+      "tip": "See the house from the street and explore the nearby lanes. Check whether you need to book a visit."
+    },
+    "p82": {
+      "title": "Étang de la Tour",
+      "tip": "Walk along the water’s edge before setting off again."
+    },
+    "p83": {
+      "title": "Étang d’Or",
+      "tip": "Take a break in the shade of Rambouillet Forest."
+    },
+    "p86": {
+      "title": "Saint-Hubert Pond",
+      "tip": "Look for a view across the water from the public paths."
+    },
+    "p89": {
+      "title": "Bends of the Seine",
+      "tip": "Enjoy the scenery around the Moisson bend. Access to the recreation area varies by season."
+    },
+    "p92": {
+      "title": "Harvest Museum",
+      "tip": "Explore the village of Sagy and its farming heritage."
+    },
+    "p99": {
+      "title": "Dannemois Mill",
+      "tip": "Walk through the village near the mill."
+    },
+    "p101": {
+      "title": "Maison du Vexin",
+      "tip": "Stop in the grounds of Théméricourt Castle if the park is open."
+    },
+    "p106": {
+      "title": "Guiry-en-Vexin",
+      "tip": "Explore the village and find the archaeology museum for a future visit."
+    },
+    "p114": {
+      "title": "Maule and the Mauldre",
+      "tip": "Take a short walk near the Moulin de la Chaussée."
+    },
+    "p122": {
+      "title": "Tour de l’Épaule",
+      "tip": "Stop for a view of the distinctive tower in Gallardon."
+    },
+    "p124": {
+      "title": "Guiperreux Pond",
+      "tip": "Take a woodland break near Hermeray. Stay off private land."
+    },
+    "p127": {
+      "title": "Ambleville Castle",
+      "tip": "Pause in the village below the château."
+    },
+    "p133": {
+      "title": "In the footsteps of the Impressionists",
+      "tip": "Follow the village street near the Museum of Impressionism."
+    },
+    "p142": {
+      "title": "Saint-Martin-de-Bréthencourt",
+      "tip": "Walk around the little church before getting back on the road."
+    }
+  }
+}
