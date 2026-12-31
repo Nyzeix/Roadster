@@ -28,6 +28,6 @@ Users share the start point, favourites and history. Back up Roadster in Home As
 
 IGN and Open-Meteo receive place coordinates. Your browser requests visible map tiles from Plan IGN without sending cookies or the Home Assistant Ingress path. Google receives waypoints when you open its links. See [sources and licences](https://github.com/Nyzeix/Roadster/blob/main/docs/sources.md).
 
-If the basemap fails, select **Map unavailable** to retry. The route and stops stay visible.
+Roadster automatically retries missing map tiles once, skipping the browser cache. If **Map unavailable** appears, select it to retry only the missing tiles. The route and stops stay visible.
 
 Missing results? Check internet access and try **New routes**. Saved tracks remain available during forecast outages. Check the app log before [reporting a problem](https://github.com/Nyzeix/Roadster/issues). Omit personal locations and credentials.

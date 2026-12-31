@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.2
+
+- Retry failed map tiles once without using the browser cache. Both automatic and manual retries leave working tiles in place.
+
 ## 1.1.1
 
 - Use Plan IGN for route previews and the full map in Home Assistant.
