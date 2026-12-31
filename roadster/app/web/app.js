@@ -24,8 +24,8 @@ const icons = {
   star: '<path d="M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z"/>',
   book: '<path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2ZM5 19a2 2 0 0 1 2-2h12M9 3v10l3-2 3 2V3"/>',
 };
-function ic(name, size = 18) {
-  return `<svg aria-hidden="true" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${icons[name]}</svg>`;
+function ic(name) {
+  return `<svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${icons[name]}</svg>`;
 }
 function sky(code, size = 26) {
   let sun =
@@ -61,7 +61,12 @@ function dateName(day, short = false) {
       "fr-FR",
       short ? { weekday: "short", day: "numeric" } : { weekday: "long", day: "numeric", month: "long" },
     )
-    .replace(".", "");
+    .replace(".", "")
+    .replace(/^./, (c) => c.toLocaleUpperCase("fr-FR"));
+}
+const kmFormat = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+function distanceLabel(km) {
+  return kmFormat.format(km) + "\u00a0km";
 }
 function dur(m) {
   return m < 60
@@ -109,7 +114,7 @@ function toast(msg) {
 }
 function townButton() {
   $("#location").innerHTML =
-    ic("pin", 17) + esc(state.origin ? towns[state.origin].split(" (")[0] : "Mon départ") + ic("down", 15);
+    ic("pin") + esc(state.origin ? towns[state.origin].split(" (")[0] : "Mon départ") + ic("down");
 }
 function findRoute(id) {
   return state.routes.concat(state.archive).find((r) => r.id === id);
@@ -132,10 +137,10 @@ function markButton(r, key) {
     : active
       ? "Déjà parcourue"
       : "Marquer comme parcourue";
-  return `<button data-act="${key}" data-id="${r.id}" type="button" class="${like ? "fav" : "btn plain"} ${active ? "active" : ""}" aria-label="${label}" title="${label}" aria-pressed="${active}">${ic(like ? "heart" : "check", 19)}${like ? "" : label}</button>`;
+  return `<button data-act="${key}" data-id="${r.id}" type="button" class="${like ? "fav" : "btn plain"} ${active ? "active" : ""}" aria-label="${label}" title="${label}" aria-pressed="${active}">${ic(like ? "heart" : "check")}${like ? "" : label}</button>`;
 }
 function meteo(w) {
-  return `<span>${sky(w.code, 23)}${w.temp}°C</span><span>${ic("water", 17)}${w.rain} %</span><span>${ic("wind", 19)}${w.wind} km/h</span>`;
+  return `<span>${sky(w.code, 24)}${w.temp} °C</span><span>${ic("water")}${w.rain} %</span><span>${ic("wind")}${w.wind} km/h</span>`;
 }
 function hero() {
   const slot = topSlot(day),
@@ -151,13 +156,14 @@ function hero() {
     w = slot?.w;
   return `<section class="hero"><div class="eyebrow"><i></i>${sub}</div>
    <h1>${dateName(day)}</h1>
+   <div id="featured-route" class="legend">${ic("route")}<span>${esc(featured.title)} · ${distanceLabel(featured.km)}</span></div>
    ${
      w
-       ? `<div class="conditions"><b>${w.start} – ${w.end}</b>${meteo(w)}</div>`
+       ? `<div class="conditions"><b>${w.start} – ${w.end}</b><div class="weather-values">${meteo(w)}</div></div>`
        : `<p>${state.fetched ? "Plus de créneau de jour pour la durée de ces boucles." : "Prévisions en attente pour cette sélection."}</p>`
    }
-   <button class="btn red" data-act="detail" data-id="${featured.id}">Voir la balade ${ic("arrow")}</button>
-   <div class="legend">${ic("route", 17)}${esc(featured.title)} · ${Math.round(featured.km)} km</div></section>
+   <button class="btn red" data-act="detail" data-id="${featured.id}" aria-describedby="featured-route">Voir la balade ${ic("arrow")}</button>
+   </section>
    <div class="week">${state.days
      .map((d, i) => {
        let v = topSlot(d)?.w,
@@ -169,20 +175,56 @@ function hero() {
      })
      .join("")}</div>`;
 }
+function cardSlot(w, kind) {
+  if (!w) return `<span>${esc(page === "book" ? kind : "Sans créneau")}</span>`;
+  const warning = w.score < 45 ? `<small>${esc(w.label)}</small>` : "";
+  return `<div class="slot"><span title="${esc(w.label)}">${sky(w.code, 24)}${w.start} – ${w.end}</span>${warning}</div>`;
+}
 function card(r, index) {
   const w = r.windows?.[day],
     label = { 65: "Petite boucle", 115: "Demi-journée", 180: "Grande balade" }[r.tier];
   return `<article><div class="mapwrap"><div class="map" id="map${index}"></div>
     <span class="badge">${label}</span>${markButton(r, "liked")}</div>
-    <div class="info"><div class="metrics"><b>${Math.round(r.km)} km</b><span>${ic("clock", 16)}${dur(r.total)}</span><span>${ic("coffee", 16)}${r.visits.length} pauses</span></div>
+    <div class="info"><div class="metrics"><b>${distanceLabel(r.km)}</b><span>${ic("clock")}${dur(r.total)}</span><span>${ic("coffee")}${r.visits.length} pauses</span></div>
     <h3><button data-act="detail" data-id="${r.id}">${esc(r.title)}</button></h3>
     <p class="stops">${esc([r.town, ...r.visits.map((p) => p.town), r.town].join(" → "))}</p>
-    <div class="meta"><span>${ic("tree", 16)}${r.rural} % hors ville</span>${state.done.includes(r.id) ? "<span>✓ Parcourue</span>" : ""}</div>
-    <div class="action">${w ? `<span title="${w.label}">${sky(w.code, 22)}${w.start} – ${w.end}${w.score < 45 ? " · ⚠" : ""}</span>` : `<span>${esc(page === "book" ? r.kind : "Sans créneau")}</span>`}<button class="circle" aria-label="Détails de ${esc(r.title)}" data-act="detail" data-id="${r.id}">${ic("arrow", 21)}</button></div></div></article>`;
+    <div class="meta"><span>${ic("tree")}${r.rural} % hors zone urbaine</span>${state.done.includes(r.id) ? `<span>${ic("check")}Parcourue</span>` : ""}</div>
+    <div class="action">${cardSlot(w, r.kind)}<button class="circle" aria-label="Détails de ${esc(r.title)}" data-act="detail" data-id="${r.id}">${ic("arrow")}</button></div></div></article>`;
 }
+// Keep the full route visible, including the numbered stops. Reserve extra
+// room above the route only when a control would cover part of it.
+function fitRoute(map, el, line, large) {
+  const bounds = L.latLngBounds(line);
+  const inset = large ? 40 : 24;
+  const fit = (top) =>
+    map.fitBounds(bounds, {
+      paddingTopLeft: [inset, top],
+      paddingBottomRight: [inset, large ? 40 : 28],
+      animate: false,
+    });
+  fit(inset);
+  const box = el.getBoundingClientRect();
+  const overlays = large
+    ? [el.querySelector(".leaflet-control-zoom"), detail.querySelector(".tools")]
+    : el.parentElement.querySelectorAll(".badge, .fav");
+  const blocked = Array.from(overlays, (node) => node.getBoundingClientRect())
+    .filter((rect) => rect.right > box.left && rect.left < box.right && rect.top < box.bottom)
+    .map((rect) => ({
+      left: rect.left - box.left - 16,
+      right: rect.right - box.left + 16,
+      bottom: rect.bottom - box.top + 16,
+    }));
+  const overlaps = line.some((position) => {
+    const { x, y } = map.latLngToContainerPoint(position);
+    return blocked.some((rect) => x > rect.left && x < rect.right && y < rect.bottom);
+  });
+  if (overlaps) fit(Math.max(...blocked.map((rect) => rect.bottom)));
+}
+
 function drawMap(el, r, large = false) {
   const map = L.map(el, {
     zoomControl: large,
+    fadeAnimation: large,
     attributionControl: true,
     dragging: large,
     scrollWheelZoom: false,
@@ -195,18 +237,15 @@ function drawMap(el, r, large = false) {
     maxZoom: 18,
   });
   map.attributionControl.setPrefix(false);
+  const line = r.line.map(([x, y]) => [y, x]);
+  const frame = () => fitRoute(map, el, line, large);
+  frame();
+  map.on("resize", frame);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:
       '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   }).addTo(map);
-  const line = r.line.map(([x, y]) => [y, x]);
-  const bounds = L.latLngBounds(line);
-  map.fitBounds(bounds, {
-    paddingTopLeft: large ? [38, 40] : [20, 28],
-    paddingBottomRight: large ? [38, 40] : [20, 18],
-    animate: false,
-  });
   L.polyline(line, { color: "white", weight: large ? 8 : 6, interactive: false }).addTo(map);
   L.polyline(line, { color: "#e53725", weight: large ? 4.7 : 3.5, interactive: false }).addTo(map);
   r.visits.forEach((v, i) => {
@@ -214,7 +253,7 @@ function drawMap(el, r, large = false) {
       keyboard: large,
       interactive: large,
       title: v.title,
-      icon: L.divIcon({ html: String(i + 1), className: "numberpin", iconSize: large ? [27, 27] : [20, 20] }),
+      icon: L.divIcon({ html: String(i + 1), className: "numberpin", iconSize: large ? [28, 28] : [20, 20] }),
     }).addTo(map);
     if (large) {
       marker.bindPopup(`<b>${esc(v.title)}</b><br>${esc(v.town)} · ${v.minutes} min`);
@@ -251,7 +290,7 @@ function render() {
     ? `<div class="section"><h2>Mon carnet</h2><div class="tabs">${["liked", "done"].map((t) => `<button data-act="tab" data-value="${t}" class="${t === tab ? "on" : ""}">${t === "liked" ? "Favoris" : "Parcourues"} · ${state[t].length}</button>`).join("")}</div></div>`
     : list.length
       ? hero() +
-        `<div class="section"><div><h2>Boucles au départ de ${esc(list[0].town)}</h2><p>Durées avec pauses · Parcours renouvelés chaque semaine</p></div><button class="btn plain" data-act="plan" ${state.status ? "disabled" : ""}>${ic("refresh", 17)} Nouvelles boucles</button></div>`
+        `<div class="section"><div><h2>Boucles au départ de ${esc(list[0].town)}</h2><p>Durées avec pauses · Parcours renouvelés chaque semaine</p></div><button class="btn plain" data-act="plan" ${state.status ? "disabled" : ""}>${ic("refresh")} Nouvelles boucles</button></div>`
       : `<section class="hero welcome"><div class="eyebrow"><i></i>Yvelines et alentours</div><h1>Prendre la route</h1><p>Trois idées de balade, des pauses en chemin et les meilleurs créneaux météo de la semaine.</p><button class="btn red" data-act="settings" ${state.status ? "disabled" : ""}>${ic("pin")} Choisir le départ</button></section>`;
   ui.innerHTML =
     heading +
@@ -259,19 +298,23 @@ function render() {
     list.map(card).join("") +
     "</div>" +
     (book && !list.length
-      ? `<div class="empty">${ic("book", 36)}<h3>${tab === "liked" ? "Garde tes prochaines escapades" : "Tes souvenirs de route"}</h3><p>${tab === "liked" ? "Utilise le cœur sur une boucle pour la retrouver ici." : "Depuis une fiche, marque la balade comme parcourue."}</p><button class="btn dark" data-act="home">Explorer</button></div>`
+      ? `<div class="empty">${ic("book")}<h3>${tab === "liked" ? "Garde tes prochaines escapades" : "Tes souvenirs de route"}</h3><p>${tab === "liked" ? "Utilise le cœur sur une boucle pour la retrouver ici." : "Depuis une fiche, marque la balade comme parcourue."}</p><button class="btn dark" data-act="home">Explorer</button></div>`
       : "") +
     (!book && list.length
       ? `<p class="note">Pour chaque jour, la météo résume le meilleur créneau parmi les boucles. Risque maximal de pluie et vent maximal aux étapes. ${state.fetched ? "Relevé à " + new Date(state.fetched * 1000).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }) + "." : ""}</p>`
       : "");
   list.forEach((r, i) => maps.push(drawMap($("#map" + i), r)));
+  centerPickedDay();
+  feedback();
+}
+function centerPickedDay() {
   const picked = $(".day.picked");
   if (picked && window.innerWidth <= 700) {
     const strip = $(".week");
     strip.scrollLeft = picked.offsetLeft - strip.offsetLeft - (strip.clientWidth - picked.offsetWidth) / 2;
   }
-  feedback();
 }
+window.addEventListener("resize", centerPickedDay);
 function feedback() {
   let msg = state.status || state.error;
   $("#feedback").innerHTML = msg
@@ -279,7 +322,7 @@ function feedback() {
     : "";
 }
 function closeBtn() {
-  return `<button data-act="close" class="circle" aria-label="Fermer">${ic("close", 23)}</button>`;
+  return `<button data-act="close" class="circle" aria-label="Fermer">${ic("close")}</button>`;
 }
 function settings() {
   prefs.innerHTML = `<form id="choose"><div class="row"><h2>Point de départ</h2>${closeBtn()}</div>
@@ -328,19 +371,19 @@ function sheet(r, selected = null) {
       avoid: "highways,tolls",
     });
   detail.innerHTML = `<div class="detailgrid"><div id="big"></div>
- <div class="sheet"><div class="row"><span class="over">${ic("route")} ${esc(r.town)} · ${r.km.toLocaleString("fr-FR")} km</span><div class="tools">${markButton(r, "liked")}${closeBtn()}</div></div>
+ <div class="sheet"><div class="row"><span class="over">${ic("route")} ${esc(r.town)} · ${distanceLabel(r.km)}</span><div class="tools">${markButton(r, "liked")}${closeBtn()}</div></div>
  <h2>${esc(r.title)}</h2>
- <div class="meta"><span>${ic("clock", 17)}${dur(r.drive)} de route</span><span>${ic("coffee", 17)}${dur(r.total - r.drive)} de pauses</span></div>
- <p class="roads">${r.rural} % hors zone urbaine · Sans autoroute ${r.roads.length ? " · " + esc(r.roads.join(" / ")) : ""}</p>
+ <div class="meta"><span>${ic("clock")}${dur(r.drive)} de route</span><span>${ic("coffee")}${dur(r.total - r.drive)} de pauses</span></div>
+ <p class="roads">${r.rural} % hors zone urbaine · Sans autoroute ${r.roads.length ? " · " + esc(r.roads.join(" / ")) : ""}</p>
  ${
    w
      ? `<div class="forecast"><strong>${dateName(day)} · ${w.start} – ${w.end}</strong><div class="conditions">${meteo(w)}</div>
- <small>${w.label} · ${w.low} à ${w.high} °C · Rafales ${w.gust} km/h</small>
+ <small>${w.label} · ${w.low} à ${w.high} °C · Rafales ${w.gust} km/h</small>
  ${slots.length > 1 ? `<div class="other">Départ ${slots.map((t) => `<button data-act="slot" data-value="${t.start}" aria-pressed="${t === w}">${t.start}</button>`).join("")}</div>` : ""}</div>`
      : '<div class="forecast">Aucun créneau météo disponible pour cette sélection.</div>'
  }
  <div class="exports"><a class="btn red" href="api/route/${r.id}.gpx" download="roadster-${r.tier}.gpx">${ic("download")} Trace GPX</a>
- <a class="btn plain" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Google Maps ${ic("up", 17)}</a></div>
+ <a class="btn plain" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Google Maps ${ic("up")}</a></div>
  <small>Le GPX conserve le tracé IGN. Google Maps recalcule la route entre les étapes et peut la modifier.</small>
  <h3>Carnet de route</h3>
  <ol class="timeline"><li><time>${w?.start || "Départ"}</time><b>${esc(r.town)}</b></li>
@@ -349,7 +392,7 @@ function sheet(r, selected = null) {
      (
        p,
        i,
-     ) => `<li><time>${at(w, p.at)}</time><em>${i + 1}</em><a href="${esc("https://www.google.com/maps/search/?" + new URLSearchParams({ api: 1, query: loc(p.xy) }))}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ${ic("up", 14)}</a>
+     ) => `<li><time>${at(w, p.at)}</time><em>${i + 1}</em><a href="${esc("https://www.google.com/maps/search/?" + new URLSearchParams({ api: 1, query: loc(p.xy) }))}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ${ic("up")}</a>
  <div class="muted">${esc(p.town)} · ${p.minutes} min · ${esc(p.kind)}</div><p>${esc(p.tip)}</p>
  ${p.gap >= 75 ? `<small>Point d’intérêt à ~${Math.round(p.gap / 10) * 10} m du tracé à vol d’oiseau.</small>` : ""}</li>`,
    )
