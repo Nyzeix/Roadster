@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Roadster · Balades en boucle</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="vendor/leaflet.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="brand" data-act="home" aria-label="Roadster, accueil">
+          <img src="icon.svg" alt="" />Roadster
+        </button>
+        <nav>
+          <button data-act="home" class="selected">Explorer</button
+          ><button data-act="book">Mon carnet</button>
+        </nav>
+        <button class="location" data-act="settings" id="location">Mon départ</button>
+      </div>
+    </header>
+    <main class="wrap" id="app"><div class="empty" role="status">Ouverture de Roadster…</div></main>
+    <footer class="wrap">
+      Tracés et lieux © IGN, BD TOPO® · Communes
+      <a href="https://geo.api.gouv.fr/" target="_blank" rel="noopener">geo.api.gouv.fr</a> · Météo
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Cartes
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+      <p>
+        Les durées et conditions sont indicatives. Vérifie la météo, la signalisation, les horaires et les
+        accès avant de partir.
+      </p>
+    </footer>
+    <dialog id="detail"></dialog>
+    <dialog id="prefs"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

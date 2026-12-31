@@ -1,0 +1,1178 @@
+[
+ {
+  "code": "p0",
+  "kind": "Patrimoine",
+  "minutes": 25,
+  "title": "Château de Breteuil",
+  "tip": "Une pause photo à Choisel. Prévoir davantage de temps pour le domaine.",
+  "town": "Choisel",
+  "xy": [
+   2.023032,
+   48.680186
+  ]
+ },
+ {
+  "code": "p1",
+  "kind": "Nature",
+  "minutes": 30,
+  "title": "Étangs de Hollande",
+  "tip": "Emporte un café pour une marche au bord de l’eau. Vérifie les accès saisonniers.",
+  "town": "Les Bréviaires",
+  "xy": [
+   1.796169,
+   48.730695
+  ]
+ },
+ {
+  "code": "p2",
+  "kind": "Panorama",
+  "minutes": 30,
+  "title": "Château de la Madeleine",
+  "tip": "Prends un peu de hauteur sur la vallée de Chevreuse.",
+  "town": "Chevreuse",
+  "xy": [
+   2.042123,
+   48.71011
+  ]
+ },
+ {
+  "code": "p3",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Vaux de Cernay",
+  "tip": "Profite de la vallée boisée. L’ancienne abbaye est un domaine privé.",
+  "town": "Cernay-la-Ville",
+  "xy": [
+   1.935756,
+   48.68394
+  ]
+ },
+ {
+  "code": "p4",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Dampierre en vallée",
+  "tip": "Laisse la voiture au village et rejoins les abords du château à pied.",
+  "town": "Dampierre-en-Yvelines",
+  "xy": [
+   1.988108,
+   48.704799
+  ]
+ },
+ {
+  "code": "p5",
+  "kind": "Patrimoine",
+  "minutes": 35,
+  "title": "Château de Rambouillet",
+  "tip": "Une parenthèse à pied entre le centre et le parc.",
+  "town": "Rambouillet",
+  "xy": [
+   1.817367,
+   48.645323
+  ]
+ },
+ {
+  "code": "p6",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Thoiry",
+  "tip": "Fais une halte dans le bourg, près du domaine de Thoiry.",
+  "town": "Thoiry",
+  "xy": [
+   1.795893,
+   48.863871
+  ]
+ },
+ {
+  "code": "p7",
+  "kind": "Patrimoine",
+  "minutes": 15,
+  "title": "Neuville à Gambais",
+  "tip": "Une courte pause dans la campagne de Gambais, près du domaine privé.",
+  "town": "Gambais",
+  "xy": [
+   1.669393,
+   48.767423
+  ]
+ },
+ {
+  "code": "p8",
+  "kind": "Panorama",
+  "minutes": 30,
+  "title": "Tour Anne de Bretagne",
+  "tip": "Monte à pied depuis les ruelles de Montfort pour voir la tour.",
+  "town": "Montfort-l'Amaury",
+  "xy": [
+   1.804347,
+   48.776622
+  ]
+ },
+ {
+  "code": "p9",
+  "kind": "Culture",
+  "minutes": 25,
+  "title": "Maison Jean Monnet",
+  "tip": "Une pause sur les traces de Jean Monnet à Houjarray.",
+  "town": "Bazoches-sur-Guyonne",
+  "xy": [
+   1.852264,
+   48.770676
+  ]
+ },
+ {
+  "code": "p11",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Ruines de Beynes",
+  "tip": "Fais le tour des abords du château et repère les anciens fossés.",
+  "town": "Beynes",
+  "xy": [
+   1.874602,
+   48.856332
+  ]
+ },
+ {
+  "code": "p15",
+  "kind": "Culture",
+  "minutes": 25,
+  "title": "Port-Royal des Champs",
+  "tip": "Découvre les environs de l’ancienne abbaye. Vérifie les horaires avant la visite.",
+  "town": "Magny-les-Hameaux",
+  "xy": [
+   2.016581,
+   48.744434
+  ]
+ },
+ {
+  "code": "p18",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Saint-Jean-de-Beauregard",
+  "tip": "À découvrir côté village, aux abords du domaine.",
+  "town": "Saint-Jean-de-Beauregard",
+  "xy": [
+   2.163386,
+   48.661668
+  ]
+ },
+ {
+  "code": "p19",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Domaine de Courson",
+  "tip": "Un arrêt photo dans le secteur du château. Accès au domaine à vérifier.",
+  "town": "Courson-Monteloup",
+  "xy": [
+   2.146875,
+   48.600028
+  ]
+ },
+ {
+  "code": "p20",
+  "kind": "Village",
+  "minutes": 30,
+  "title": "Vieilles pierres de Dourdan",
+  "tip": "Flâne autour du château et cherche une terrasse dans le centre.",
+  "town": "Dourdan",
+  "xy": [
+   2.010907,
+   48.52999
+  ]
+ },
+ {
+  "code": "p21",
+  "kind": "Village",
+  "minutes": 25,
+  "title": "Rochefort-en-Yvelines",
+  "tip": "Explore à pied les petites rues du bourg.",
+  "town": "Rochefort-en-Yvelines",
+  "xy": [
+   1.990461,
+   48.586697
+  ]
+ },
+ {
+  "code": "p22",
+  "kind": "Patrimoine",
+  "minutes": 15,
+  "title": "Château du Marais",
+  "tip": "Repère la silhouette du château depuis les voies publiques.",
+  "town": "Le Val-Saint-Germain",
+  "xy": [
+   2.102252,
+   48.573318
+  ]
+ },
+ {
+  "code": "p23",
+  "kind": "Nature",
+  "minutes": 35,
+  "title": "Domaine de Chamarande",
+  "tip": "Garde une demi-heure pour une promenade dans le parc.",
+  "town": "Chamarande",
+  "xy": [
+   2.220657,
+   48.512823
+  ]
+ },
+ {
+  "code": "p26",
+  "kind": "Patrimoine",
+  "minutes": 30,
+  "title": "Château de Maintenon",
+  "tip": "Fais une pause au bord de l’Eure avant de reprendre la route.",
+  "town": "Maintenon",
+  "xy": [
+   1.578216,
+   48.585631
+  ]
+ },
+ {
+  "code": "p27",
+  "kind": "Patrimoine",
+  "minutes": 25,
+  "title": "Château d’Anet",
+  "tip": "Observe les détails du portail et poursuis à pied dans Anet.",
+  "town": "Anet",
+  "xy": [
+   1.43826,
+   48.858569
+  ]
+ },
+ {
+  "code": "p31",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Cœur de Septeuil",
+  "tip": "Petite pause au village, autour de l’église Saint-Nicolas.",
+  "town": "Septeuil",
+  "xy": [
+   1.681142,
+   48.893216
+  ]
+ },
+ {
+  "code": "p34",
+  "kind": "Panorama",
+  "minutes": 35,
+  "title": "Falaises de La Roche-Guyon",
+  "tip": "Descends vers les bords de Seine et regarde le donjon au-dessus du village.",
+  "town": "La Roche-Guyon",
+  "xy": [
+   1.627804,
+   49.081167
+  ]
+ },
+ {
+  "code": "p35",
+  "kind": "Nature",
+  "minutes": 35,
+  "title": "Domaine de Villarceaux",
+  "tip": "Prévois une promenade dans les jardins si le domaine est ouvert.",
+  "town": "Chaussy",
+  "xy": [
+   1.705998,
+   49.123017
+  ]
+ },
+ {
+  "code": "p38",
+  "kind": "Village",
+  "minutes": 20,
+  "title": "Vigny en Vexin",
+  "tip": "Découvre le bourg aux abords du château.",
+  "town": "Vigny",
+  "xy": [
+   1.926153,
+   49.076706
+  ]
+ },
+ {
+  "code": "p40",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Château de Boury",
+  "tip": "Fais un détour à pied par le village près du château.",
+  "town": "Boury-en-Vexin",
+  "xy": [
+   1.73937,
+   49.239962
+  ]
+ },
+ {
+  "code": "p43",
+  "kind": "Panorama",
+  "minutes": 25,
+  "title": "Vieux Moulin de Vernon",
+  "tip": "Cherche le bon angle sur le moulin depuis les rives de la Seine.",
+  "town": "Vernon",
+  "xy": [
+   1.488116,
+   49.097519
+  ]
+ },
+ {
+  "code": "p44",
+  "kind": "Patrimoine",
+  "minutes": 25,
+  "title": "Château de Gaillon",
+  "tip": "Une pause à pied dans le centre, au pied du château.",
+  "town": "Gaillon",
+  "xy": [
+   1.329817,
+   49.161355
+  ]
+ },
+ {
+  "code": "p45",
+  "kind": "Panorama",
+  "minutes": 35,
+  "title": "Château-Gaillard",
+  "tip": "Profite des vues sur un méandre de la Seine depuis les hauteurs.",
+  "town": "Les Andelys",
+  "xy": [
+   1.403822,
+   49.237918
+  ]
+ },
+ {
+  "code": "p49",
+  "kind": "Village",
+  "minutes": 25,
+  "title": "Donjon de Houdan",
+  "tip": "Rejoins le donjon à pied et parcours les ruelles voisines.",
+  "town": "Houdan",
+  "xy": [
+   1.599075,
+   48.789307
+  ]
+ },
+ {
+  "code": "p51",
+  "kind": "Village",
+  "minutes": 20,
+  "title": "Saint-Sulpice-de-Favières",
+  "tip": "Étire tes jambes dans le village, autour de l’église.",
+  "town": "Saint-Sulpice-de-Favières",
+  "xy": [
+   2.180286,
+   48.540507
+  ]
+ },
+ {
+  "code": "p54",
+  "kind": "Patrimoine",
+  "minutes": 25,
+  "title": "Chapelle royale de Dreux",
+  "tip": "Prévois une pause sur les hauteurs de Dreux.",
+  "town": "Dreux",
+  "xy": [
+   1.363472,
+   48.738434
+  ]
+ },
+ {
+  "code": "p55",
+  "kind": "Patrimoine",
+  "minutes": 30,
+  "title": "Aqueduc de Maintenon",
+  "tip": "Pars à la recherche des arches de l’aqueduc. Vérifie l’accès au parc.",
+  "town": "Maintenon",
+  "xy": [
+   1.583789,
+   48.583162
+  ]
+ },
+ {
+  "code": "p61",
+  "kind": "Panorama",
+  "minutes": 30,
+  "title": "Hauteurs d’Ivry",
+  "tip": "Une montée à pied vers les vestiges du château.",
+  "town": "Ivry-la-Bataille",
+  "xy": [
+   1.457005,
+   48.885025
+  ]
+ },
+ {
+  "code": "p63",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Abbaye de l’Ouÿe",
+  "tip": "Une respiration à l’orée des bois, près de l’abbaye.",
+  "town": "Les Granges-le-Roi",
+  "xy": [
+   1.991802,
+   48.506033
+  ]
+ },
+ {
+  "code": "p71",
+  "kind": "Culture",
+  "minutes": 40,
+  "title": "Jardins de Giverny",
+  "tip": "Marche dans le village de Monet. Réserve plus de temps pour visiter les jardins en saison.",
+  "town": "Giverny",
+  "xy": [
+   1.533556,
+   49.07486
+  ]
+ },
+ {
+  "code": "p73",
+  "kind": "Nature",
+  "minutes": 30,
+  "title": "Plan d’eau de La Ferté-Vidame",
+  "tip": "Une pause au vert près des vestiges du château.",
+  "town": "La Ferté-Vidame",
+  "xy": [
+   0.902437,
+   48.608664
+  ]
+ },
+ {
+  "code": "p80",
+  "kind": "Nature",
+  "minutes": 30,
+  "title": "Bergerie nationale",
+  "tip": "Découvre les abords de la bergerie dans le domaine de Rambouillet.",
+  "town": "Rambouillet",
+  "xy": [
+   1.799486,
+   48.64499
+  ]
+ },
+ {
+  "code": "p81",
+  "kind": "Culture",
+  "minutes": 20,
+  "title": "Maison de Maurice Ravel",
+  "tip": "Découvre la maison côté rue et les ruelles alentour. Visite sur réservation à vérifier.",
+  "town": "Montfort-l'Amaury",
+  "xy": [
+   1.805373,
+   48.776156
+  ]
+ },
+ {
+  "code": "p82",
+  "kind": "Nature",
+  "minutes": 25,
+  "title": "Étang de la Tour",
+  "tip": "Fais quelques pas au bord de l’étang avant de repartir.",
+  "town": "Vieille-Église-en-Yvelines",
+  "xy": [
+   1.880348,
+   48.658855
+  ]
+ },
+ {
+  "code": "p83",
+  "kind": "Nature",
+  "minutes": 25,
+  "title": "Étang d’Or",
+  "tip": "Une pause à l’ombre de la forêt de Rambouillet.",
+  "town": "Rambouillet",
+  "xy": [
+   1.846117,
+   48.628888
+  ]
+ },
+ {
+  "code": "p86",
+  "kind": "Nature",
+  "minutes": 20,
+  "title": "Étang de Saint-Hubert",
+  "tip": "Cherche un point de vue sur l’eau en restant sur les accès publics.",
+  "town": "Le Perray-en-Yvelines",
+  "xy": [
+   1.849275,
+   48.712247
+  ]
+ },
+ {
+  "code": "p89",
+  "kind": "Nature",
+  "minutes": 35,
+  "title": "Boucles de Seine",
+  "tip": "Profite des paysages de la boucle de Moisson. Accès à la base selon saison.",
+  "town": "Moisson",
+  "xy": [
+   1.676756,
+   49.054547
+  ]
+ },
+ {
+  "code": "p92",
+  "kind": "Culture",
+  "minutes": 20,
+  "title": "Musée de la Moisson",
+  "tip": "Découvre le village de Sagy et son patrimoine agricole.",
+  "town": "Sagy",
+  "xy": [
+   1.948517,
+   49.058312
+  ]
+ },
+ {
+  "code": "p99",
+  "kind": "Culture",
+  "minutes": 20,
+  "title": "Moulin de Dannemois",
+  "tip": "Fais un tour à pied dans le village, aux abords du moulin.",
+  "town": "Dannemois",
+  "xy": [
+   2.480065,
+   48.454618
+  ]
+ },
+ {
+  "code": "p101",
+  "kind": "Culture",
+  "minutes": 30,
+  "title": "Maison du Vexin",
+  "tip": "Une halte dans le parc du château de Théméricourt, selon ouverture.",
+  "town": "Théméricourt",
+  "xy": [
+   1.895977,
+   49.086473
+  ]
+ },
+ {
+  "code": "p106",
+  "kind": "Culture",
+  "minutes": 25,
+  "title": "Guiry-en-Vexin",
+  "tip": "Découvre le village et repère le musée archéologique pour une prochaine visite.",
+  "town": "Guiry-en-Vexin",
+  "xy": [
+   1.849392,
+   49.109055
+  ]
+ },
+ {
+  "code": "p114",
+  "kind": "Village",
+  "minutes": 20,
+  "title": "Maule et la Mauldre",
+  "tip": "Prends le temps de faire quelques pas près du moulin de la Chaussée.",
+  "town": "Maule",
+  "xy": [
+   1.850095,
+   48.922871
+  ]
+ },
+ {
+  "code": "p122",
+  "kind": "Patrimoine",
+  "minutes": 20,
+  "title": "Tour de l’Épaule",
+  "tip": "Arrête-toi pour voir la silhouette de la tour de Gallardon.",
+  "town": "Gallardon",
+  "xy": [
+   1.687432,
+   48.526268
+  ]
+ },
+ {
+  "code": "p124",
+  "kind": "Nature",
+  "minutes": 25,
+  "title": "Étang de Guiperreux",
+  "tip": "Une halte dans les bois près d’Hermeray. Respecte les limites des terrains privés.",
+  "town": "Hermeray",
+  "xy": [
+   1.709352,
+   48.662678
+  ]
+ },
+ {
+  "code": "p127",
+  "kind": "Patrimoine",
+  "minutes": 25,
+  "title": "Château d’Ambleville",
+  "tip": "Fais une pause dans le village, au pied du château.",
+  "town": "Ambleville",
+  "xy": [
+   1.696304,
+   49.150559
+  ]
+ },
+ {
+  "code": "p133",
+  "kind": "Culture",
+  "minutes": 30,
+  "title": "Sur les pas des impressionnistes",
+  "tip": "Suis la rue du village près du musée des Impressionnismes.",
+  "town": "Giverny",
+  "xy": [
+   1.531447,
+   49.076314
+  ]
+ },
+ {
+  "code": "p142",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Martin-de-Bréthencourt",
+  "tip": "Fais le tour de la petite église avant de reprendre la route.",
+  "town": "Saint-Martin-de-Bréthencourt",
+  "xy": [
+   1.928253,
+   48.509396
+  ]
+ },
+ {
+  "code": "c78576",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Rémy-l'Honoré",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Saint-Rémy-l'Honoré",
+  "xy": [
+   1.8817,
+   48.7565
+  ]
+ },
+ {
+  "code": "c78398",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Les Mesnuls",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Les Mesnuls",
+  "xy": [
+   1.8371,
+   48.7581
+  ]
+ },
+ {
+  "code": "c78096",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Bourdonné",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Bourdonné",
+  "xy": [
+   1.6626,
+   48.7561
+  ]
+ },
+ {
+  "code": "c78417",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Montchauvet",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Montchauvet",
+  "xy": [
+   1.6305,
+   48.8915
+  ]
+ },
+ {
+  "code": "c78285",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Gressey",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Gressey",
+  "xy": [
+   1.6088,
+   48.8313
+  ]
+ },
+ {
+  "code": "c78562",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Léger-en-Yvelines",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Saint-Léger-en-Yvelines",
+  "xy": [
+   1.7656,
+   48.7211
+  ]
+ },
+ {
+  "code": "c78077",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "La Boissière-École",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "La Boissière-École",
+  "xy": [
+   1.6482,
+   48.6811
+  ]
+ },
+ {
+  "code": "c78171",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Condé-sur-Vesgre",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Condé-sur-Vesgre",
+  "xy": [
+   1.6611,
+   48.7414
+  ]
+ },
+ {
+  "code": "c28113",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Coulombs",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Coulombs",
+  "xy": [
+   1.5419,
+   48.6506
+  ]
+ },
+ {
+  "code": "c28279",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Nogent-le-Roi",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Nogent-le-Roi",
+  "xy": [
+   1.5308,
+   48.648
+  ]
+ },
+ {
+  "code": "c28140",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Épernon",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Épernon",
+  "xy": [
+   1.674,
+   48.6103
+  ]
+ },
+ {
+  "code": "c78557",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Hilarion",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Saint-Hilarion",
+  "xy": [
+   1.7326,
+   48.6202
+  ]
+ },
+ {
+  "code": "c28015",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Auneau-Bleury-Saint-Symphorien",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Auneau-Bleury-Saint-Symphorien",
+  "xy": [
+   1.7754,
+   48.4632
+  ]
+ },
+ {
+  "code": "c27448",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Pacy-sur-Eure",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Pacy-sur-Eure",
+  "xy": [
+   1.3815,
+   49.0136
+  ]
+ },
+ {
+  "code": "c28357",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Piat",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Saint-Piat",
+  "xy": [
+   1.5847,
+   48.5471
+  ]
+ },
+ {
+  "code": "c28191",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Hanches",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Hanches",
+  "xy": [
+   1.6426,
+   48.6006
+  ]
+ },
+ {
+  "code": "c27230",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Ézy-sur-Eure",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Ézy-sur-Eure",
+  "xy": [
+   1.4197,
+   48.8658
+  ]
+ },
+ {
+  "code": "c28293",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Oulins",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Oulins",
+  "xy": [
+   1.4725,
+   48.8676
+  ]
+ },
+ {
+  "code": "c78107",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Bréval",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Bréval",
+  "xy": [
+   1.5339,
+   48.9446
+  ]
+ },
+ {
+  "code": "c27183",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "La Couture-Boussey",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "La Couture-Boussey",
+  "xy": [
+   1.4062,
+   48.898
+  ]
+ },
+ {
+  "code": "c27644",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Tilly",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Tilly",
+  "xy": [
+   1.53,
+   49.145
+  ]
+ },
+ {
+  "code": "c78296",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Guitrancourt",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Guitrancourt",
+  "xy": [
+   1.7781,
+   49.0085
+  ]
+ },
+ {
+  "code": "c95651",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Vétheuil",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Vétheuil",
+  "xy": [
+   1.7019,
+   49.0628
+  ]
+ },
+ {
+  "code": "c78239",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Follainville-Dennemont",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Follainville-Dennemont",
+  "xy": [
+   1.7138,
+   49.0218
+  ]
+ },
+ {
+  "code": "c28064",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Bû",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Bû",
+  "xy": [
+   1.4929,
+   48.7973
+  ]
+ },
+ {
+  "code": "c78192",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Dammartin-en-Serve",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Dammartin-en-Serve",
+  "xy": [
+   1.6186,
+   48.903
+  ]
+ },
+ {
+  "code": "c78163",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Civry-la-Forêt",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Civry-la-Forêt",
+  "xy": [
+   1.6153,
+   48.8671
+  ]
+ },
+ {
+  "code": "c78668",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "La Villeneuve-en-Chevrie",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "La Villeneuve-en-Chevrie",
+  "xy": [
+   1.5279,
+   49.0149
+  ]
+ },
+ {
+  "code": "c95676",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Villers-en-Arthies",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Villers-en-Arthies",
+  "xy": [
+   1.7252,
+   49.0882
+  ]
+ },
+ {
+  "code": "c91247",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "La Forêt-le-Roi",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "La Forêt-le-Roi",
+  "xy": [
+   2.0429,
+   48.4796
+  ]
+ },
+ {
+  "code": "c78164",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Clairefontaine-en-Yvelines",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Clairefontaine-en-Yvelines",
+  "xy": [
+   1.9101,
+   48.6122
+  ]
+ },
+ {
+  "code": "c28136",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Écluzelles",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Écluzelles",
+  "xy": [
+   1.4247,
+   48.7097
+  ]
+ },
+ {
+  "code": "c28377",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Sorel-Moussel",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Sorel-Moussel",
+  "xy": [
+   1.3817,
+   48.841
+  ]
+ },
+ {
+  "code": "c28096",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "La Chaussée-d'Ivry",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "La Chaussée-d'Ivry",
+  "xy": [
+   1.4797,
+   48.8825
+  ]
+ },
+ {
+  "code": "c28235",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Marchezais",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Marchezais",
+  "xy": [
+   1.5091,
+   48.7729
+  ]
+ },
+ {
+  "code": "c78003",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Ablis",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Ablis",
+  "xy": [
+   1.833,
+   48.5172
+  ]
+ },
+ {
+  "code": "c78601",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Sonchamp",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Sonchamp",
+  "xy": [
+   1.8766,
+   48.5764
+  ]
+ },
+ {
+  "code": "c78349",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Longvilliers",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Longvilliers",
+  "xy": [
+   1.9914,
+   48.5784
+  ]
+ },
+ {
+  "code": "c91581",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Yon",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Saint-Yon",
+  "xy": [
+   2.1837,
+   48.5605
+  ]
+ },
+ {
+  "code": "c91249",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Forges-les-Bains",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Forges-les-Bains",
+  "xy": [
+   2.0999,
+   48.6281
+  ]
+ },
+ {
+  "code": "c91546",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Saint-Cyr-sous-Dourdan",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Saint-Cyr-sous-Dourdan",
+  "xy": [
+   2.0343,
+   48.5702
+  ]
+ },
+ {
+  "code": "c78087",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Bonnelles",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Bonnelles",
+  "xy": [
+   2.0281,
+   48.6183
+  ]
+ },
+ {
+  "code": "c78120",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Bullion",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Bullion",
+  "xy": [
+   1.9992,
+   48.621
+  ]
+ },
+ {
+  "code": "c78143",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Châteaufort",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Châteaufort",
+  "xy": [
+   2.0921,
+   48.7373
+  ]
+ },
+ {
+  "code": "c78590",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Senlisse",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Senlisse",
+  "xy": [
+   1.9817,
+   48.6868
+  ]
+ },
+ {
+  "code": "c78334",
+  "kind": "Village",
+  "minutes": 15,
+  "title": "Lévis-Saint-Nom",
+  "tip": "Pause libre au village. Profite de ce détour pour explorer le centre à pied.",
+  "town": "Lévis-Saint-Nom",
+  "xy": [
+   1.9486,
+   48.7214
+  ]
+ }
+]
